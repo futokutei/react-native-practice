@@ -1,11 +1,17 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, View, StyleSheet } from 'react-native';
+import LittleLemonHeader from './components/LittleLemonHeader';
+import AllRightsReceaved from './components/allrightreceaved';
+import WelcomeScreen from './WelcomeScreen';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <LittleLemonHeader />
+      <ScrollView 
+        contentContainerStyle={styles.scrollViewContent}>
+        <WelcomeScreen />
+      </ScrollView>
+      <AllRightsReceaved />
     </View>
   );
 }
@@ -13,8 +19,13 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#2e3533ff',
+    justifyContent: 'space-between',
+  },
+  scrollViewContent: {
+    paddingTop: 22 ,
+    flexGrow: 1,
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    justifyContent: 'center',
   },
 });
