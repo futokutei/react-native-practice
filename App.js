@@ -1,20 +1,40 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, View, StyleSheet, Pressable, Text, useColorScheme} from 'react-native';
+import LittleLemonHeader from './components/LittleLemonHeader';
+import AllRightsReceaved from './components/allrightreceaved';
+import WelcomeScreen from './WelcomeScreen';
+import MenuItems from './components/menuItems';
+import SectionMenuItems from './components/sectionsMenuItems';
+import LoginScreen from './components/LoginScreen';
+
+
 
 export default function App() {
+  const colorScheme = useColorScheme();
+    const colors = {
+    background: colorScheme === 'dark' ? '#2e3533ff' : '#FFFFFF',
+  };
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+      justifyContent: 'space-between',
+    },
+    content: {
+      paddingTop: 30,
+      flexGrow: 1,
+      justifyContent: 'flex-start',
+      alignItems: 'center',
+    },
+  });
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <LittleLemonHeader />
+      <ScrollView contentContainerStyle = {styles.content}>
+        <WelcomeScreen />
+      </ScrollView>
+      
+      <AllRightsReceaved />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
